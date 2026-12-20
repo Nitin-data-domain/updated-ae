@@ -508,7 +508,8 @@
 }
 
 .book-photo-stage.two-photos {
-  grid-template-rows: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
 }
 
 .book-photo-frame {
@@ -519,21 +520,26 @@
   min-width: 0;
   border-radius: 10px;
   overflow: hidden;
-  background: var(--gray-100);
-  border: 3px solid var(--white);
-  box-shadow: 0 10px 28px rgba(15, 34, 55, 0.14);
+  background: #f5f2eb;
+  border: 1px solid rgba(15, 34, 55, 0.09);
+  box-shadow: 0 6px 20px rgba(15, 34, 55, 0.08);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .book-photo-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  border-radius: 6px;
   display: block;
-  transition: transform 0.55s ease;
+  transition: transform 0.45s ease;
 }
 
 .book-photo-frame:hover .book-photo-img {
-  transform: scale(1.04);
+  transform: scale(1.02);
 }
 
 .book-photo-tag {
@@ -610,8 +616,14 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 16px 0;
+  padding: 12px 6px 12px 0;
   overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.book-editorial-content::-webkit-scrollbar {
+  display: none;
 }
 
 .book-badges-row {
@@ -647,11 +659,11 @@
 
 .book-event-title {
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 2.5vw, 2.3rem);
+  font-size: clamp(1.45rem, 2.25vw, 2.1rem);
   font-weight: 800;
   color: var(--navy);
-  line-height: 1.22;
-  margin-bottom: 14px;
+  line-height: 1.2;
+  margin-bottom: 12px;
 }
 
 .book-event-date-row {
@@ -673,9 +685,9 @@
 }
 
 .book-event-desc {
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   color: var(--gray-600);
-  line-height: 1.78;
+  line-height: 1.7;
 }
 
 .book-right-footer {
@@ -877,28 +889,30 @@
 
 .mobile-book-media {
   position: relative;
-  height: 55%;
+  height: 52%;
   flex-shrink: 0;
   overflow: hidden;
-  background: var(--gray-100);
+  background: #f5f2eb;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(15, 34, 55, 0.08);
 }
 
 .mobile-book-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  border-radius: 6px;
   display: block;
 }
 
-.mobile-book-badges {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 10px;
+.mobile-book-inline-badges {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .mobile-book-body {

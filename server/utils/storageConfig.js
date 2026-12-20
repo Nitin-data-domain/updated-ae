@@ -83,12 +83,13 @@ const imagesDir = path.join(persistentUploadsRoot, 'images');
 const booksDir = path.join(persistentUploadsRoot, 'books');
 const brochuresDir = path.join(persistentUploadsRoot, 'brochures');
 const grievancesDir = path.join(persistentUploadsRoot, 'grievances');
+const nptelDir = path.join(persistentUploadsRoot, 'nptel');
 
 // 3. Persistent directory for structured data (forms, grievances, enquiries, SQLite database)
 const persistentDataDir = path.join(persistentPrivateRoot, 'data');
 const databaseDir = path.join(persistentDataDir, 'database');
 
-for (const dir of [imagesDir, booksDir, brochuresDir, grievancesDir, persistentDataDir, databaseDir]) {
+for (const dir of [imagesDir, booksDir, brochuresDir, grievancesDir, nptelDir, persistentDataDir, databaseDir]) {
   try {
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
   } catch (_) {}
@@ -206,6 +207,7 @@ module.exports = {
   booksDir,
   brochuresDir,
   grievancesDir,
+  nptelDir,
   getAllUploadRoots,
   getAllSubDirs,
   saveRecordToPrivateStorage,

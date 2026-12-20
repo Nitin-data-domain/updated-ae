@@ -1,0 +1,499 @@
+/* Students NPTEL Upload Portal */
+.nptel-auth-wrap {
+  min-height: calc(100vh - 112px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  background: linear-gradient(180deg, #f1f5f9 0%, #e8edf4 100%);
+}
+
+.nptel-auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 36px 32px;
+  box-shadow: 0 12px 40px rgba(15, 34, 55, 0.08);
+}
+
+.nptel-auth-card-wide {
+  max-width: 680px;
+}
+
+.nptel-icon-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #eef2ff;
+  color: #4f46e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.nptel-auth-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.nptel-auth-subtitle {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.55;
+  margin-bottom: 24px;
+}
+
+.nptel-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nptel-auth-footer {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
+.nptel-hint {
+  color: #64748b;
+}
+
+.nptel-admin-link {
+  color: #4f46e5;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.nptel-admin-link:hover {
+  text-decoration: underline;
+}
+
+/* Dashboard */
+.nptel-page {
+  min-height: calc(100vh - 112px);
+  background: #f8fafc;
+  padding-bottom: 60px;
+}
+
+.nptel-topbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.nptel-topbar-inner {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nptel-topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--navy);
+}
+
+.nptel-topbar-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #eef2ff;
+  color: #4f46e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nptel-container {
+  padding-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.nptel-welcome h1 {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  color: var(--navy);
+}
+
+.nptel-welcome p {
+  font-size: 0.9rem;
+  color: #475569;
+  margin-top: 4px;
+}
+
+.nptel-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(15, 34, 55, 0.04);
+}
+
+.nptel-card-pad {
+  padding: 24px;
+}
+
+.nptel-card-head {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nptel-card-head h2,
+.nptel-section-title {
+  font-family: var(--font-primary);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.nptel-section-title {
+  margin-bottom: 18px;
+}
+
+.nptel-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.nptel-kpi {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nptel-kpi-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.nptel-kpi-value {
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.nptel-progress-card {
+  padding: 20px 24px;
+}
+
+.nptel-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.nptel-progress-head span {
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.nptel-progress-track {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.nptel-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #4f46e5 0%, #6366f1 100%);
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+/* Form Controls */
+.nptel-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.nptel-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.nptel-span-2 {
+  grid-column: span 2;
+}
+
+.nptel-span-3 {
+  grid-column: span 3;
+}
+
+.nptel-align-end {
+  display: flex;
+  align-items: flex-end;
+}
+
+.nptel-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.nptel-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.88rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nptel-input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+}
+
+.nptel-input-disabled {
+  background: #f1f5f9;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.nptel-file-input {
+  padding: 6px 10px;
+}
+
+.nptel-field-note {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.nptel-error-text {
+  font-size: 0.84rem;
+  color: #dc2626;
+  font-weight: 500;
+}
+
+/* Buttons */
+.nptel-btn,
+.nptel-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.nptel-btn {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+}
+
+.nptel-btn:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.nptel-btn-primary {
+  background: #4f46e5;
+  color: #ffffff;
+  border: 1px solid #4f46e5;
+}
+
+.nptel-btn-primary:hover:not(:disabled) {
+  background: #4338ca;
+}
+
+.nptel-btn-sm {
+  min-height: 32px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+}
+
+.nptel-btn-danger {
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.nptel-btn-danger:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+.nptel-btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Table */
+.nptel-table-wrap {
+  overflow-x: auto;
+  border-top: 1px solid #e2e8f0;
+}
+
+.nptel-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.nptel-table thead {
+  background: #f8fafc;
+}
+
+.nptel-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.nptel-table td {
+  padding: 14px 16px;
+  border-top: 1px solid #e2e8f0;
+  color: #0f172a;
+  vertical-align: top;
+}
+
+.nptel-cert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #4f46e5;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.nptel-cert-link:hover {
+  text-decoration: underline;
+}
+
+.nptel-rej-note {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: #dc2626;
+}
+
+.nptel-locked {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.nptel-action-btns {
+  display: flex;
+  gap: 6px;
+}
+
+/* Badges */
+.nptel-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nptel-badge-pending { background: #f1f5f9; color: #475569; }
+.nptel-badge-awaiting { background: #fef3c7; color: #92400e; }
+.nptel-badge-verified { background: #dcfce7; color: #166534; }
+.nptel-badge-coe { background: #dbeafe; color: #1e40af; }
+.nptel-badge-rejected { background: #fee2e2; color: #991b1b; }
+
+/* Empty State */
+.nptel-empty {
+  border-top: 1px solid #e2e8f0;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.nptel-empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #eef2ff;
+  color: #4f46e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+.nptel-empty-title {
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.nptel-empty-sub {
+  font-size: 0.88rem;
+  color: #64748b;
+}
+
+@media (max-width: 768px) {
+  .nptel-kpi-grid,
+  .nptel-grid-2,
+  .nptel-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .nptel-span-2,
+  .nptel-span-3 {
+    grid-column: span 1;
+  }
+
+  .nptel-auth-card {
+    padding: 28px 20px;
+  }
+}
+

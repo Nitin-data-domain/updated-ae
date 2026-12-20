@@ -120,11 +120,6 @@ function BackCoverPage() {
 
 function EventPhotosPage({ event }) {
   const images = event.images && event.images.length > 0 ? event.images.slice(0, 2) : []
-  const eventDate = new Date(event.date)
-  const day = Number.isNaN(eventDate.getTime()) ? '' : eventDate.getDate()
-  const monthYear = Number.isNaN(eventDate.getTime())
-    ? ''
-    : eventDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
 
   return (
     <div className="book-page-inner book-left-page-inner">
@@ -146,9 +141,6 @@ function EventPhotosPage({ event }) {
                   e.currentTarget.src = getFallbackEventImage(event.category)
                 }}
               />
-              <span className="book-photo-tag">
-                {idx === 0 ? 'Highlight Moment' : 'Campus Snapshot'}
-              </span>
             </div>
           ))
         ) : (
@@ -158,14 +150,6 @@ function EventPhotosPage({ event }) {
               alt={event.title}
               className="book-photo-img"
             />
-            <span className="book-photo-tag">Featured Event</span>
-          </div>
-        )}
-
-        {day && (
-          <div className="book-date-seal" aria-hidden="true">
-            <span className="seal-day">{day}</span>
-            <span className="seal-month">{monthYear}</span>
           </div>
         )}
       </div>
@@ -379,19 +363,19 @@ function MobileFlipPage({
             className="mobile-book-img"
           />
         )}
-        <div className="mobile-book-badges">
-          <span
-            className="event-category"
-            style={{ background: categoryColors[event.category] || categoryColors.other }}
-          >
-            <FiTag size={11} /> {categoryLabels[event.category] || 'Event'}
-          </span>
-          {event.isUpcoming && <span className="event-upcoming">Upcoming</span>}
-        </div>
       </div>
 
       <div className="mobile-book-body">
         <div className="mobile-book-top-meta">
+          <div className="mobile-book-inline-badges">
+            <span
+              className="event-category"
+              style={{ background: categoryColors[event.category] || categoryColors.other }}
+            >
+              <FiTag size={11} /> {categoryLabels[event.category] || 'Event'}
+            </span>
+            {event.isUpcoming && <span className="event-upcoming">Upcoming</span>}
+          </div>
           <span className="mobile-book-date">
             <FiCalendar size={13} /> {fullDate}
           </span>

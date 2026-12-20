@@ -2,7 +2,7 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 
-const { imagesDir, booksDir, brochuresDir } = require('../utils/storageConfig');
+const { imagesDir, booksDir, brochuresDir, nptelDir } = require('../utils/storageConfig');
 
 // ── Disk storage for images (saved directly on GoDaddy) ──────────────────────
 const imageStorage = multer.diskStorage({
@@ -97,6 +97,41 @@ const uploadBook = multer({
   limits: { fileSize: 100 * 1024 * 1024 }, // 100 MB
 });
 
+// ── Disk storage for NPTEL & student certificates ────────────────────────────
+const nptelStorage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    if (!fs.existsSync(nptelDir)) {
+      try { fs.mkdirSync(nptelDir, { recursive: true }); } catch (_) {}
+    }
+    cb(null, nptelDir);
+  },
+  filename: (req, file, cb) => {
+    const rawName = file.originalname || 'certificate.pdf';
+    const ext = path.extname(rawName).toLowerCase() || '.pdf';
+    const cleanBase = path
+      .basename(rawName, path.extname(rawName))
+      .replace(/[^a-zA-Z0-9_-]/g, '_')
+      .replace(/_+/g, '_')
+      .replace(/^_|_$/g, '') || 'certificate';
+    cb(null, `nptel_${cleanBase}_${Date.now()}${ext}`);
+  },
+});
+
+const nptelCertFilter = (req, file, cb) => {
+  const allowed = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+  if (allowed.includes(file.mimetype) || file.originalname.match(/\.(pdf|jpg|jpeg|png|webp|gif)$/i)) {
+    cb(null, true);
+  } else {
+    cb(new Error('Only PDF or image files (JPG, PNG, WebP, GIF) are allowed for certificates'), false);
+  }
+};
+
+const uploadNptelCert = multer({
+  storage: nptelStorage,
+  fileFilter: nptelCertFilter,
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5 MB
+});
+
 // Helper to download an image from an external URL (Google Drive, direct link) and save locally to GoDaddy
 async function downloadExternalImage(imageUrl) {
   let url = imageUrl;
@@ -139,9 +174,11 @@ module.exports = {
   uploadBrochure,
   uploadImage,
   uploadBook,
+  uploadNptelCert,
   downloadExternalImage,
   imagesDir,
   booksDir,
   brochuresDir,
+  nptelDir,
 };
 

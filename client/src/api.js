@@ -176,6 +176,44 @@ export const deleteAdminUser = (id) => api.delete(`/admin-users/${id}`);
 export const approveBook = (id, isApproved = true, approvalNotes = '') =>
   api.patch(`/books/${id}/approve`, { isApproved, approvalNotes });
 
+// NPTEL Certificate Portal — Students NPTEL Upload & Admin NPTEL Record
+const nptelStudentAuth = () => {
+  const token = localStorage.getItem('nptel_student_token');
+  return token ? { Authorization: `Bearer ${token}` } : {};
+};
+
+export const getNptelProgrammes = () => api.get('/nptel/programmes');
+export const nptelStudentLogin = (roll, dob) => api.post('/nptel/login', { roll, dob });
+export const nptelStudentRegister = (data) => api.post('/nptel/register', data);
+export const getNptelStudentMe = () => api.get('/nptel/me', { headers: nptelStudentAuth() });
+export const updateNptelStudentProfile = (data) =>
+  api.put('/nptel/profile', data, { headers: nptelStudentAuth() });
+export const createNptelRecord = (formData) =>
+  api.post('/nptel/records', formData, {
+    headers: { ...nptelStudentAuth(), 'Content-Type': 'multipart/form-data' },
+  });
+export const updateNptelRecord = (id, formData) =>
+  api.put(`/nptel/records/${id}`, formData, {
+    headers: { ...nptelStudentAuth(), 'Content-Type': 'multipart/form-data' },
+  });
+export const deleteNptelRecord = (id) =>
+  api.delete(`/nptel/records/${id}`, { headers: nptelStudentAuth() });
+export const getNptelCertUrl = (id) => `${API_BASE}/api/nptel/file/${id}`;
+
+// Admin NPTEL Record
+export const getAdminNptelAll = () => api.get('/nptel/admin/all');
+export const verifyNptelRecord = (id, cb) =>
+  api.patch(`/nptel/admin/records/${id}/verify`, { cb });
+export const rejectNptelRecord = (id, remark, cb) =>
+  api.patch(`/nptel/admin/records/${id}/reject`, { remark, cb });
+export const updateNptelCredits = (id, cb) =>
+  api.patch(`/nptel/admin/records/${id}/credits`, { cb });
+export const markNptelErpUpdated = (id) =>
+  api.patch(`/nptel/admin/records/${id}/erp`);
+export const sendNptelToCoe = (ids) => api.post('/nptel/admin/send-coe', { ids });
+export const saveNptelProgrammes = (progs) => api.put('/nptel/admin/programmes', { progs });
+export const saveNptelReportNotes = (rep) => api.put('/nptel/admin/report-notes', { rep });
+
 export default api;
 
 

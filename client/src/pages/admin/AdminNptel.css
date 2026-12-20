@@ -1,0 +1,291 @@
+/* Admin NPTEL Record Module */
+.nptel-header-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nptel-filter-card {
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nptel-filter-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.nptel-search-wrap {
+  position: relative;
+}
+
+.nptel-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+}
+
+.nptel-search-input {
+  padding-left: 36px !important;
+}
+
+.nptel-filter-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.nptel-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.nptel-bulk-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+/* Tabs */
+.nptel-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 12px 20px 0;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+  overflow-x: auto;
+}
+
+.nptel-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.nptel-tab.active {
+  color: #4f46e5;
+  border-bottom-color: #4f46e5;
+}
+
+.nptel-tab-count {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.nptel-subtext {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.nptel-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  color: #4f46e5;
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.nptel-xs-btn {
+  padding: 5px 10px !important;
+  font-size: 0.76rem !important;
+  min-height: 30px !important;
+}
+
+/* Badges */
+.nptel-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nptel-badge-pending { background: #f1f5f9; color: #475569; }
+.nptel-badge-awaiting { background: #fef3c7; color: #92400e; }
+.nptel-badge-verified { background: #dcfce7; color: #166534; }
+.nptel-badge-coe { background: #dbeafe; color: #1e40af; }
+.nptel-badge-rejected { background: #fee2e2; color: #991b1b; }
+
+/* Preview Modal */
+.nptel-modal-wide {
+  max-width: 820px;
+}
+
+.nptel-preview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.nptel-preview-pane {
+  background: #f1f5f9;
+  border-radius: 10px;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.nptel-preview-img {
+  max-height: 420px;
+  width: auto;
+  object-fit: contain;
+}
+
+.nptel-preview-iframe {
+  width: 100%;
+  height: 420px;
+  border: none;
+}
+
+.nptel-modal-name {
+  font-family: var(--font-primary);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.nptel-dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  font-size: 0.86rem;
+  margin: 14px 0;
+}
+
+.nptel-dl dt {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.nptel-dl dd {
+  color: #0f172a;
+}
+
+.nptel-admin-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.nptel-admin-label .admin-form-input {
+  margin-top: 6px;
+}
+
+.nptel-modal-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+/* Programmes Modal */
+.nptel-prog-add-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.nptel-prog-list {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.nptel-prog-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.nptel-prog-item:last-child {
+  border-bottom: none;
+}
+
+/* Report Export */
+.nptel-rep-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.nptel-rep-head h3 {
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.nptel-rep-head p {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.nptel-compact-table th,
+.nptel-compact-table td {
+  padding: 8px 10px;
+  font-size: 0.78rem;
+}
+
+.nptel-preview-note {
+  font-size: 0.76rem;
+  color: #64748b;
+  margin-top: 8px;
+}
+
+@media (max-width: 1024px) {
+  .nptel-filter-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nptel-preview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .nptel-filter-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

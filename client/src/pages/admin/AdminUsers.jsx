@@ -39,6 +39,13 @@ export const AVAILABLE_PERMISSIONS = [
     badgeColor: '#2563EB',
   },
   {
+    id: 'nptel',
+    label: 'NPTEL Record',
+    desc: 'Can verify student NPTEL/certificate uploads, send records to COE, manage programmes, and export reports.',
+    icon: <FiAward />,
+    badgeColor: '#4F46E5',
+  },
+  {
     id: 'feedback',
     label: 'Student Feedback',
     desc: 'Can view, filter, and review student ratings and feedback submissions.',

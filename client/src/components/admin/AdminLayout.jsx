@@ -24,6 +24,7 @@ const allSidebarLinks = [
   { path: '/admin', label: 'Dashboard', icon: <FiGrid />, exact: true, perm: 'dashboard' },
   { path: '/admin/programs', label: 'Programs', icon: <FiBook />, perm: 'programs' },
   { path: '/admin/books', label: 'Library Books & Notes', icon: <FiBookOpen />, perm: 'books' },
+  { path: '/admin/nptel', label: 'NPTEL Record', icon: <FiAward />, perm: 'nptel' },
   { path: '/admin/feedback', label: 'Student Feedback', icon: <FiMessageSquare />, perm: 'feedback' },
   { path: '/admin/faculty', label: 'Faculty', icon: <FiUsers />, perm: 'faculty' },
   { path: '/admin/faculty-roles', label: 'Faculty Roles', icon: <FiShield />, perm: 'faculty-roles' },

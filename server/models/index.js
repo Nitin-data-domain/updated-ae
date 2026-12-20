@@ -10,12 +10,15 @@ const OTP = require('./OTP');
 const Book = require('./Book');
 const Feedback = require('./Feedback');
 const FacultyRole = require('./FacultyRole');
+const { NptelStudent, NptelRecord, NptelSetting } = require('./Nptel');
 const { CampusPhoto, CompanyPartner } = require('./SiteContent');
 const { syncBundledAssetsToPersistent, persistentUploadsRoot, booksDir } = require('../utils/storageConfig');
 
 // Define Associations
 Brochure.belongsTo(Program, { foreignKey: 'linkedProgramId', as: 'linkedProgram' });
 Program.hasMany(Brochure, { foreignKey: 'linkedProgramId', as: 'brochures' });
+NptelStudent.hasMany(NptelRecord, { foreignKey: 'studentId', as: 'records', onDelete: 'CASCADE' });
+NptelRecord.belongsTo(NptelStudent, { foreignKey: 'studentId', as: 'student' });
 
 // Function to sync all models
 async function syncModels() {
@@ -1177,6 +1180,56 @@ async function seedInitialData() {
       console.log('   ✅ Seeded sample faculty roles & responsibilities.');
     }
 
+    // Seed default NPTEL programmes & demo records if empty
+    const existingProgs = await NptelSetting.findByPk('progs');
+    if (!existingProgs) {
+      await NptelSetting.create({
+        key: 'progs',
+        value: JSON.stringify([
+          'B.Tech (Aerospace Engineering)',
+          'MBA Aviation Management',
+          'BBA Data Analytics & Artificial Intelligence',
+          'BBA Entrepreneurship and Innovation',
+          'BBA Aviation and Travel Management',
+          'BSc Aeronautical Science',
+        ]),
+      });
+    }
+    const existingRep = await NptelSetting.findByPk('rep');
+    if (!existingRep) {
+      await NptelSetting.create({ key: 'rep', value: '{}' });
+    }
+    const nptelCount = await NptelStudent.count();
+    if (nptelCount === 0) {
+      const demoEntries = [
+        {
+          student: { roll: '23CS1042', dob: '2005-04-12', name: 'Aarav Sharma', adm: '21231', prog: 'BBA Aviation and Travel Management', sem: '5th Semester', batch: '2023-2027', mobile: '9000000000', email: 'aarav@example.com', cb: 0 },
+          record: { platform: 'Google', nreg: 'Yes', course: 'Cloud Computing', enrId: '', examDate: '', examStatus: 'Appeared', score: '76', result: 'Pass', credits: 2, certUrl: '', certName: 'certificate.pdf', upAt: '2026-12-01', verified: false, emailed: false, rejected: false, remark: '', erpSt: '' },
+        },
+        {
+          student: { roll: '23BA1024', dob: '2005-08-21', name: 'Meera Patel', adm: '21232', prog: 'BBA Data Analytics & Artificial Intelligence', sem: '5th Semester', batch: '2023-2027', mobile: '9000000000', email: 'meera@example.com', cb: 0 },
+          record: { platform: 'IBM', nreg: 'Yes', course: 'Business Analytics', enrId: '', examDate: '', examStatus: 'Appeared', score: '89', result: 'Pass', credits: 3, certUrl: '', certName: 'certificate.pdf', upAt: '2026-12-01', verified: false, emailed: false, rejected: false, remark: '', erpSt: '' },
+        },
+        {
+          student: { roll: '23EC1019', dob: '2005-01-30', name: 'Diya Nair', adm: '21233', prog: 'BBA Data Analytics & Artificial Intelligence', sem: '5th Semester', batch: '2023-2027', mobile: '9000000000', email: 'diya@example.com', cb: 0 },
+          record: { platform: 'Industry Partner', nreg: 'Yes', course: 'Embedded Systems', enrId: '', examDate: '', examStatus: 'Appeared', score: '88', result: 'Pass', credits: 3, certUrl: '', certName: 'certificate.pdf', upAt: '2026-12-01', verified: true, emailed: false, rejected: false, remark: '', erpSt: '' },
+        },
+        {
+          student: { roll: '23CS1088', dob: '2005-11-05', name: 'Rohan Verma', adm: '21234', prog: 'B.Tech (Aerospace Engineering)', sem: '5th Semester', batch: '2023-2027', mobile: '9000000000', email: 'rohan@example.com', cb: 0 },
+          record: { platform: 'Microsoft', nreg: 'Yes', course: 'Machine Learning', enrId: '', examDate: '', examStatus: 'Appeared', score: '94', result: 'Pass', credits: 3, certUrl: '', certName: 'certificate.pdf', upAt: '2026-12-01', verified: true, emailed: true, sent: '10 Dec', rejected: false, remark: '', erpSt: 'Pending' },
+        },
+        {
+          student: { roll: '21CS1010', dob: '2003-06-15', name: 'Kabir Singh', adm: '21235', prog: 'B.Tech (Aerospace Engineering)', sem: '7th Semester', batch: '2021-2025', mobile: '9000000000', email: 'kabir@example.com', cb: 0 },
+          record: { platform: 'Online Academy', nreg: 'Yes', course: 'Data Structures', enrId: '', examDate: '', examStatus: 'Appeared', score: '81', result: 'Pass', credits: 3, certUrl: '', certName: '', upAt: '2026-12-01', verified: false, emailed: false, rejected: false, remark: '', erpSt: '' },
+        },
+      ];
+      for (const item of demoEntries) {
+        const st = await NptelStudent.create(item.student);
+        await NptelRecord.create({ ...item.record, studentId: st.id, roll: st.roll });
+      }
+      console.log('   ✅ Seeded sample NPTEL students & certificate records.');
+    }
+
     console.log('✅ Initial database check & seed completed successfully!');
   } catch (error) {
     console.error('Initial database seed error:', error);
@@ -1195,6 +1248,9 @@ module.exports = {
   Book,
   Feedback,
   FacultyRole,
+  NptelStudent,
+  NptelRecord,
+  NptelSetting,
   CampusPhoto,
   CompanyPartner,
   syncModels,

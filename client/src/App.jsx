@@ -18,6 +18,7 @@ const Placement = lazy(() => import('./pages/Placement'))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const Library = lazy(() => import('./pages/Library'))
 const StudentFeedback = lazy(() => import('./pages/StudentFeedback'))
+const NptelUpload = lazy(() => import('./pages/NptelUpload'))
 
 // Lazy-loaded Admin Pages
 const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'))
@@ -32,6 +33,7 @@ const AdminBrochures = lazy(() => import('./pages/admin/AdminBrochures'))
 const AdminPlacements = lazy(() => import('./pages/admin/AdminPlacements'))
 const AdminBooks = lazy(() => import('./pages/admin/AdminBooks'))
 const AdminFeedback = lazy(() => import('./pages/admin/AdminFeedback'))
+const AdminNptel = lazy(() => import('./pages/admin/AdminNptel'))
 const AdminUsers = lazy(() => import('./pages/admin/AdminUsers'))
 
 // Lazy-loaded Grievance Portal Components
@@ -129,6 +131,8 @@ function App() {
             <Route path="privacy-policy" element={<PrivacyPolicy />} />
             <Route path="library" element={<Library />} />
             <Route path="feedback" element={<StudentFeedback />} />
+            <Route path="nptel-upload" element={<NptelUpload />} />
+            <Route path="nptel" element={<Navigate to="/nptel-upload" replace />} />
           </Route>
 
           {/* College Grievance Portal Routes */}
@@ -153,6 +157,7 @@ function App() {
             <Route index element={<AdminDashboard />} />
             <Route path="programs" element={<RequireAdminPerm perm="programs"><AdminPrograms /></RequireAdminPerm>} />
             <Route path="books" element={<RequireAdminPerm perm="books"><AdminBooks /></RequireAdminPerm>} />
+            <Route path="nptel" element={<RequireAdminPerm perm="nptel"><AdminNptel /></RequireAdminPerm>} />
             <Route path="feedback" element={<RequireAdminPerm perm="feedback"><AdminFeedback /></RequireAdminPerm>} />
             <Route path="faculty" element={<RequireAdminPerm perm="faculty"><AdminFaculty /></RequireAdminPerm>} />
             <Route path="faculty-roles" element={<RequireAdminPerm perm="faculty-roles"><AdminFacultyRoles /></RequireAdminPerm>} />

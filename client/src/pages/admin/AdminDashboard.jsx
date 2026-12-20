@@ -27,6 +27,7 @@ import {
   getFeedbacks,
   getPlacements,
   getAdminUsers,
+  getAdminNptelAll,
 } from '../../api'
 
 export default function AdminDashboard() {
@@ -54,6 +55,7 @@ export default function AdminDashboard() {
     enquiries: { total: 0, new: 0, contacted: 0, enrolled: 0 },
     books: 0,
     pendingBooks: 0,
+    nptel: 0,
     feedback: 0,
     placements: 0,
     users: 0,
@@ -90,7 +92,22 @@ export default function AdminDashboard() {
       promises.push(getAllBooksAdmin())
       keys.push('books')
     }
-    if (hasPerm('feedback')) {
+    if (hasPerm('nptel')) {
+      promises.push(getAdminNptelAll())
+      keys.push('nptel')
+    }
+    if (hasPerm('nptel')) {
+    cards.push({
+      icon: <FiAward />,
+      label: 'NPTEL Records',
+      value: stats.nptel,
+      color: '#4F46E5',
+      bg: 'rgba(79, 70, 229, 0.1)',
+      link: '/admin/nptel',
+    })
+  }
+
+  if (hasPerm('feedback')) {
       promises.push(getFeedbacks())
       keys.push('feedback')
     }
@@ -119,6 +136,9 @@ export default function AdminDashboard() {
               const list = Array.isArray(d?.data) ? d.data : []
               next.books = list.length
               next.pendingBooks = list.filter((b) => b.isApproved === false).length
+            }
+            if (key === 'nptel') {
+              next.nptel = Array.isArray(d?.records) ? d.records.filter((r) => r.course).length : 0
             }
             if (key === 'feedback') {
               next.feedback = d?.count ?? d?.data?.length ?? 0
@@ -166,6 +186,17 @@ export default function AdminDashboard() {
         link: '/admin/books',
       })
     }
+  }
+
+  if (hasPerm('nptel')) {
+    cards.push({
+      icon: <FiAward />,
+      label: 'NPTEL Records',
+      value: stats.nptel,
+      color: '#4F46E5',
+      bg: 'rgba(79, 70, 229, 0.1)',
+      link: '/admin/nptel',
+    })
   }
 
   if (hasPerm('feedback')) {
@@ -332,6 +363,11 @@ export default function AdminDashboard() {
           {hasPerm('books') && (
             <Link to="/admin/books" className="btn btn-navy btn-sm">
               <FiBookOpen /> {isSuperAdmin ? 'Manage Library & Notes' : '+ Upload / My Notes'}
+            </Link>
+          )}
+          {hasPerm('nptel') && (
+            <Link to="/admin/nptel" className="btn btn-navy btn-sm">
+              <FiAward /> NPTEL Record
             </Link>
           )}
           {hasPerm('feedback') && (

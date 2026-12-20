@@ -61,6 +61,7 @@ export default function Footer() {
               <h4 className="footer-heading">Quick Links</h4>
               <ul className="footer-links">
                 <li><Link to="/library">Digital Library (Books)</Link></li>
+                <li><Link to="/nptel-upload">Students NPTEL Upload</Link></li>
                 <li><Link to="/feedback">Student Feedback Form</Link></li>
                 <li><Link to="/grievance">Student Grievance</Link></li>
                 <li><Link to="/admissions">Admission Enquiry</Link></li>
@@ -102,6 +103,7 @@ export default function Footer() {
           <p>&copy; {new Date().getFullYear()} AHARADA EDUCATION (A UNIT OF PRABHU DRONE RESEARCH AND DEVELOPMENT LLP). All rights reserved.</p>
           <div className="footer-bottom-links">
             <Link to="/library">Digital Library</Link>
+            <Link to="/nptel-upload">Students NPTEL Upload</Link>
             <Link to="/feedback">Student Feedback</Link>
             <Link to="/grievance">Student Grievance</Link>
             <Link to="/faculty-roles">Faculty Roles</Link>

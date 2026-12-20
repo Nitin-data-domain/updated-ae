@@ -237,6 +237,7 @@ app.use('/api/books', require('./routes/bookRoutes'));
 app.use('/api/feedback', require('./routes/feedbackRoutes'));
 app.use('/api/faculty-roles', require('./routes/facultyRoleRoutes'));
 app.use('/api/admin-users', require('./routes/adminUserRoutes'));
+app.use('/api/nptel', require('./routes/nptelRoutes'));
 
 // College Grievance Portal API Routes
 app.use('/api/grievances', require('./portal/routes/grievances'));
