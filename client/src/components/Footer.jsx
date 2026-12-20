@@ -22,7 +22,7 @@ export default function Footer() {
                   src={aeLogoWhite}
                   alt="Aharada Education"
                   width="220"
-                  height="48"
+                  height="109"
                   loading="lazy"
                   decoding="async"
                   style={{

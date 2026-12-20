@@ -417,13 +417,13 @@ export default function Home() {
             {universities.map((uni, i) => {
               const programCount = programs.length > 0
                 ? programs.filter(p => {
-                    if (!p.universities) return false;
-                    return p.universities.some(u => {
-                      const uName = typeof u === 'object' && u !== null ? (u.name || u.slug || '') : String(u || '');
-                      return uName.toLowerCase().includes(uni.slug.toLowerCase()) ||
-                             uName.toLowerCase().includes(uni.name.split(' ')[0].toLowerCase());
-                    });
-                  }).length || uni.defaultPrograms
+                  if (!p.universities) return false;
+                  return p.universities.some(u => {
+                    const uName = typeof u === 'object' && u !== null ? (u.name || u.slug || '') : String(u || '');
+                    return uName.toLowerCase().includes(uni.slug.toLowerCase()) ||
+                      uName.toLowerCase().includes(uni.name.split(' ')[0].toLowerCase());
+                  });
+                }).length || uni.defaultPrograms
                 : uni.defaultPrograms;
 
               return (
@@ -613,12 +613,12 @@ export default function Home() {
                   height="220"
                 />
                 <div className="campus-img-caption">
-                   <FiBookOpen size={16} />
-                   <div>
-                     <strong>Interactive Classrooms</strong>
-                     <span>Engaging sessions &amp; live presentations</span>
-                   </div>
-                 </div>
+                  <FiBookOpen size={16} />
+                  <div>
+                    <strong>Interactive Classrooms</strong>
+                    <span>Engaging sessions &amp; live presentations</span>
+                  </div>
+                </div>
               </motion.div>
 
               <motion.div
@@ -638,12 +638,12 @@ export default function Home() {
                   height="220"
                 />
                 <div className="campus-img-caption">
-                   <FiUsers size={16} />
-                   <div>
-                     <strong>Collaborative Learning</strong>
-                     <span>Group projects &amp; industry mentorship</span>
-                   </div>
-                 </div>
+                  <FiUsers size={16} />
+                  <div>
+                    <strong>Collaborative Learning</strong>
+                    <span>Group projects &amp; industry mentorship</span>
+                  </div>
+                </div>
               </motion.div>
             </div>
           </div>
