@@ -31,6 +31,7 @@ if (useMySQL) {
     dialectOptions: {
       charset: 'utf8mb4',
       decimalNumbers: true,
+      allowPublicKeyRetrieval: true,
     },
   });
 } else {
@@ -53,6 +54,7 @@ async function ensureMySQLDatabase() {
       port: Number(dbPort),
       user: dbUser,
       password: dbPassword,
+      allowPublicKeyRetrieval: true,
     });
     await connection.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\`;`);
     await connection.end();

@@ -70,6 +70,7 @@ if (activeDbUrl && activeDbUrl.startsWith('postgres')) {
         waitForConnections: true,
         connectionLimit: 10,
         queueLimit: 0,
+        allowPublicKeyRetrieval: true,
         ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false
       }
     : {
@@ -81,6 +82,7 @@ if (activeDbUrl && activeDbUrl.startsWith('postgres')) {
         waitForConnections: true,
         connectionLimit: 10,
         queueLimit: 0,
+        allowPublicKeyRetrieval: true,
         ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false
       };
 
